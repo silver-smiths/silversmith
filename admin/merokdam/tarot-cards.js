@@ -7,7 +7,7 @@ const TC_MAX_SIDE=900; // 앱 카드 표시 168×252(2:3, 3x=504×756) — 긴 �
 const TC_FIELDS=['name_ko','name_en','keywords_ko','keywords_en','insight_ko','insight_en'];
 function tcUrl(p){return sb.storage.from('tarot-cards').getPublicUrl(p).data.publicUrl;}
 function tcLabel(r){return `${r.number}. ${r.name_ko.replace(/^[0IVX]+\.\s*/,'')}`;}
-function tcHelp(t){return `<span class="help" data-h="${esc(t)}">?</span>`;}
+function tcHelp(t){return `<button type="button" class="help" aria-label="도움말" aria-expanded="false" data-h="${esc(t)}">?</button>`;}
 async function tcLoad(){
  try{
   const [r,p]=await Promise.all([api('tarot_cards.list'),api('policies.list')]);
